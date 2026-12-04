@@ -263,6 +263,9 @@ export const QUE_HA_CAMBIADO = [
 // ── Novedades: la más reciente arriba ───────────────────────────────────────
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 export const NOVEDADES = [
+  { fecha: '2026-12-04', titulo: 'Firmas recomendadas', puntos: [
+    'Tradeify sale de las <b>Firmas que usamos en Tradinverso</b>, en Cuentas y en la columna Hoy.',
+  ] },
   { fecha: '2026-11-20', titulo: 'Cortacircuitos: límite de SL por cuenta', puntos: [
     'El cortacircuitos ahora es un <b>límite de SL por cuenta y día</b> (de 1 a 5). Se activa en Ajustes → Módulos.',
     'Al llegar al límite: aviso grande de parar, la cuenta sale <b>Parada hoy</b> en la columna Hoy y en Mis cuentas, y Nuevo trade te lo advierte si vuelves a apuntar en ella.',

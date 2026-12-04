@@ -61,13 +61,15 @@ export const FIRMAS = [
     url: 'https://app.alpha-futures.com/signup/Jose_David021098/',
     codigos: [{ codigo: 'Jose_David021098' }], logo: 'assets/firmas/alpha.png', lleno: true, fondo: '#06231a',
   },
-  // PENDIENTE: Tradeify y Apex van con el enlace a su web oficial, sin referido
-  // ni código, hasta que David confirme los suyos.
-  {
-    id: 'tradeify', nombre: 'Tradeify', mercados: ['Futuros'],
-    url: 'https://tradeify.co/',
-    codigos: [], logo: 'assets/firmas/tradeify.png', lleno: true, fondo: '#22e364',
-  },
+  // Tradeify: retirada de las recomendadas (David, 4-dic-2026). Para recuperarla,
+  // quitar el comentario. Su logo sigue en assets/firmas.
+  // {
+  //   id: 'tradeify', nombre: 'Tradeify', mercados: ['Futuros'],
+  //   url: 'https://tradeify.co/',
+  //   codigos: [], logo: 'assets/firmas/tradeify.png', lleno: true, fondo: '#22e364',
+  // },
+  // PENDIENTE: Apex va con el enlace a su web oficial, sin referido ni código,
+  // hasta que David confirme los suyos.
   {
     id: 'apex', nombre: 'Apex Trader Funding', mercados: ['Futuros'],
     url: 'https://apextraderfunding.com/',
