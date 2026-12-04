@@ -268,6 +268,7 @@ export const NOVEDADES = [
     'El panel estrena el <b>logo nuevo</b>: en la barra de arriba, el inicio de sesión, la columna Hoy y el icono de la app.',
     'Tema nuevo <b>Tradinverso</b>, en negro y oro, los colores de la marca. Es el de serie: si ya habías elegido tu apariencia, se respeta la tuya.',
     'Los demás temas siguen ahí. Cámbialo cuando quieras en Ajustes → Preferencias.',
+    'En los temas claros, el logo de la barra va en negro sobre fondo claro.',
   ] },
   { fecha: '2026-12-04', titulo: 'Firmas recomendadas', puntos: [
     'Tradeify sale de las <b>Firmas que usamos en Tradinverso</b>, en Cuentas y en la columna Hoy.',

@@ -40,10 +40,11 @@ body.mesa-closed #mesa { flex: 0 0 58px; min-width: 58px; }
 #topbar.tb-wrap .tb-clock-fecha, #topbar.tb-wrap .tb-appearance-txt { display: revert; }
 #topbar.tb-wrap .tb-brand-text { display: flex; }
 #topbar.tb-wrap .tb-appearance { width: auto; height: auto; padding: 8px 14px; }
-/* La marca (identidad de dic 2026): isotipo en oro + «tradinverso» con
-   «inverso» en oro, sin el lema (el manual lo quita por debajo de 200 px). Es
-   la versión principal del manual, la de fondo negro, así que la pastilla es
-   negra en todos los temas: sobre blanco el oro no se lee (1,5:1). */
+/* La marca (identidad de dic 2026): isotipo + «tradinverso», sin el lema (el
+   manual lo quita por debajo de 200 px). En los temas oscuros, la versión
+   principal: pastilla negra, isotipo en oro e «inverso» en oro. En los claros,
+   la monocroma negra sobre una pastilla como las demás de la barra: sobre
+   blanco el oro no se lee (1,5:1). */
 .tb-brand {
   display: flex; align-items: center; gap: 10px; flex: none; text-decoration: none;
   padding: 6px 16px 6px 13px; border-radius: 999px; color: #fff;
@@ -54,6 +55,12 @@ body.mesa-closed #mesa { flex: 0 0 58px; min-width: 58px; }
 .tb-marca-simbolo { height: 26px; width: auto; display: block; }
 .tb-brand-text { display: flex; align-items: center; white-space: nowrap; }
 .tb-marca-texto { height: 18px; width: auto; display: block; }
+.tb-brand .en-claro { display: none; }
+:root[data-theme="light"] .tb-brand .en-oscuro { display: none; }
+:root[data-theme="light"] .tb-brand .en-claro { display: block; }
+:root[data-theme="light"] .tb-brand { background: var(--card); border-color: var(--line); color: var(--text); }
+:root[data-theme="light"] .tb-brand:hover { border-color: var(--border-strong); }
+:root[data-skin="glassLight"] .tb-brand { background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 10px 30px rgba(0,0,0,0.08); }
 #topbar.tb-solo:not(.tb-wrap) .tb-brand { padding: 5px 11px; }
 
 .tb-nav { display: flex; flex-wrap: nowrap; flex: none; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }

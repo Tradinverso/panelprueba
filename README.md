@@ -353,9 +353,10 @@ Hoy, desde el chip del Dashboard y desde el Calendario.
   y sin la flecha del botón de perfil. Los filtros de fecha llevan el texto centrado.
   La marca (identidad de dic 2026) vive en `assets/marca/`: `isotipo-oro.svg` y `nombre-color.svg`
   («tradinverso» con «inverso» en oro, sin el lema) en la barra, `logo-color.svg` en el inicio de
-  sesión, `isotipo-negro.svg` para fondos claros, y los iconos de pestaña y de app. Salen de los
-  SVG maestros del manual de marca, recortados y sin el lema. La pastilla de la barra es negra en
-  todos los temas: es la versión principal del logo y el oro no se lee sobre blanco.
+  sesión, las versiones «-negro» para fondos claros, y los iconos de pestaña y de app. Salen de los
+  SVG maestros del manual de marca, recortados y sin el lema. La pastilla de la barra sigue al tema: negra
+  con el logo en color en los oscuros y clara con el logo en negro (`isotipo-negro.svg` y
+  `nombre-negro.svg`) en los claros (`data-theme="light"`), porque el oro no se lee sobre blanco.
   En escritorio la marca ocupa el ancho de la columna Hoy y la navegación empieza donde empieza el
   cuadro de contenido (con la columna recogida, solo el símbolo). Si la barra no cabe así en una
   fila, `fitTopbar` suelta lastre por este orden (`PASOS_ENCAJE` en `js/components/topbar.js`): la
