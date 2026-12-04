@@ -10,7 +10,7 @@ Reemplaza el dashboard estático `v17.html` con una app completa de:
 - Calendario interactivo
 - Diagnóstico técnico y emocional con alertas automáticas
 - Importación masiva tipo spreadsheet con paste-from-Excel
-- Apariencia: 6 temas (Liquid Glass por defecto), acento, colores TP/SL, letra y densidad
+- Apariencia: 7 temas (Tradinverso, negro y oro, por defecto), acento, colores TP/SL, letra y densidad
 - Persistencia local en `localStorage`
 
 Sin build step, sin npm, sin servidor. Solo HTML/JS/CSS modular.
@@ -196,7 +196,7 @@ Cada alumno tiene su propio `localStorage`, así que la app es self-contained. P
 
 - **Nuevas vistas:** Nuevo trade, vistas dedicadas por estrategia, calendario interactivo, diagnóstico estructurado, importación masiva, ajustes.
 - **Persistencia local:** los trades se guardan en `localStorage`, no dependen de Google Sheets para visualizarse.
-- **Apariencia:** 6 temas (Midnight, Onyx, Platinum, Light, Liquid Glass y Liquid Glass claro) + acento, TP/SL, letra y densidad. Tokens en `css/themes.css`, temas y componentes en `css/skins.css`, lógica en `js/appearance.js`.
+- **Apariencia:** 7 temas (Tradinverso, Midnight, Onyx, Platinum, Light, Liquid Glass y Liquid Glass claro) + acento, TP/SL, letra y densidad. El de serie es Tradinverso (negro, oro `#FFC83A` y blanco, la identidad de dic 2026): quien ya tenía apariencia guardada la conserva. Cada tema puede traer su acento y su tarjeta (`preset` en `THEMES`; `themePatch` los cambia al elegir tema solo si el usuario no había puesto otros). Tokens en `css/themes.css`, temas y componentes en `css/skins.css`, lógica en `js/appearance.js`.
 - **Solo porcentaje:** toda la operativa se mide en %; la gestión de cuentas y conversión a importes monetarios se hará en su propia sección.
 - **Diagnóstico granular:** alertas técnicas y emocionales separadas en bloques con umbrales explícitos.
 
@@ -310,7 +310,7 @@ Hoy, desde el chip del Dashboard y desde el Calendario.
   demasiado alargados. El resto de vistas sigue usando todo el ancho.
 - **Versión 3.0.** El número vive en `js/version.js` y lo leen el inicio de sesión, el pie y el
   pop-up de la cuenta; el `<title>` de `index.html` se cambia a mano. El inicio de sesión y la
-  pantalla de carga usan `assets/logo-oscuro.png` (el logo blanco, `assets/logo.png`, se conserva).
+  pantalla de carga usan `assets/marca/logo-color.svg` (isotipo encima del nombre) sobre una placa negra.
 - **Foto de perfil** (Ajustes → Perfil): campo opcional `foto` en el perfil. No hay almacén de
   archivos, así que `js/utils/avatar.js` recorta la imagen en cuadrado y la reduce a 192 px en
   JPEG en el navegador (unos pocos kB) y se guarda como texto. Se ve en la barra de arriba, en el
@@ -351,10 +351,11 @@ Hoy, desde el chip del Dashboard y desde el Calendario.
   columna recogida. `createDonut` pinta la rueda en el sitio del lienzo.
 - **Barra de arriba**: sin el botón Apariencia (la apariencia se cambia en Ajustes → Preferencias)
   y sin la flecha del botón de perfil. Los filtros de fecha llevan el texto centrado.
-  La marca es el logo del inicio puesto en horizontal: `assets/marca-simbolo.png` y
-  `assets/marca-texto.png` son las dos piezas de `assets/logo-oscuro.png` con el fondo quitado, y
-  las «-claro» son las mismas con lo blanco en azul noche. La pastilla sigue al tema: oscura en
-  los temas oscuros y clara, con las piezas «-claro», en los claros (`data-theme="light"`).
+  La marca (identidad de dic 2026) vive en `assets/marca/`: `isotipo-oro.svg` y `nombre-color.svg`
+  («tradinverso» con «inverso» en oro, sin el lema) en la barra, `logo-color.svg` en el inicio de
+  sesión, `isotipo-negro.svg` para fondos claros, y los iconos de pestaña y de app. Salen de los
+  SVG maestros del manual de marca, recortados y sin el lema. La pastilla de la barra es negra en
+  todos los temas: es la versión principal del logo y el oro no se lee sobre blanco.
   En escritorio la marca ocupa el ancho de la columna Hoy y la navegación empieza donde empieza el
   cuadro de contenido (con la columna recogida, solo el símbolo). Si la barra no cabe así en una
   fila, `fitTopbar` suelta lastre por este orden (`PASOS_ENCAJE` en `js/components/topbar.js`): la

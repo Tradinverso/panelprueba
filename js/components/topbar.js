@@ -165,9 +165,8 @@ export function renderTopbar(container) {
 
   container.innerHTML = `
     <a href="${home}" class="tb-brand" title="Tradinverso${IS_TEST_ENV ? ' · entorno de pruebas' : ''}">
-      <img class="tb-marca-simbolo en-oscuro" src="assets/marca-simbolo.png" alt="" width="172" height="132">
-      <img class="tb-marca-simbolo en-claro" src="assets/marca-simbolo-claro.png" alt="" width="172" height="132">
-      <span class="tb-brand-text"><img class="tb-marca-texto en-oscuro" src="assets/marca-texto.png" alt="Tradinverso" width="519" height="54"><img class="tb-marca-texto en-claro" src="assets/marca-texto-claro.png" alt="Tradinverso" width="519" height="54"></span>
+      <img class="tb-marca-simbolo" src="assets/marca/isotipo-oro.svg" alt="" width="128" height="100">
+      <span class="tb-brand-text"><img class="tb-marca-texto" src="assets/marca/nombre-color.svg" alt="Tradinverso" width="643" height="100"></span>
     </a>
     <nav class="tb-nav" aria-label="Secciones">${items}</nav>
     <div class="tb-right">

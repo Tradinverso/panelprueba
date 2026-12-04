@@ -12,7 +12,11 @@ import { theme } from './theme.js';
 
 const LS_KEY = 'tradinverso_appearance';
 
+// `preset`: acento y tarjeta que acompañan al tema (ver themePatch). `chip`:
+// color de la muestra en el selector, si no es el de la tarjeta.
 export const THEMES = {
+  tradinverso: { name: 'Tradinverso',        desc: 'Negro y oro, los colores de la marca', dark: true, frame: '#000000', bg: '#000000', card: '#141414',
+                 chip: '#FFC83A', preset: { accent: 'oro', cards: 'solido' } },
   midnight:   { name: 'Midnight',           desc: 'Negro puro',                   dark: true,  frame: '#050506', bg: '#0c0c0e', card: '#151518' },
   onyx:       { name: 'Onyx',               desc: 'Marco negro, página gris',     dark: true,  frame: '#0d0d0f', bg: '#1b1b1f', card: '#25252a' },
   platinum:   { name: 'Platinum',           desc: 'Gris mate',                    dark: false, frame: '#cfcfd4', bg: '#e5e5e8', card: '#f6f6f7' },
@@ -24,7 +28,8 @@ export const THEMES = {
 };
 
 export const ACCENTS = [
-  { id: 'azul',      name: 'Azul TV',   c: '#3b82f6' },
+  { id: 'oro',       name: 'Oro Tradinverso', c: '#FFC83A' },
+  { id: 'azul',      name: 'Azul',      c: '#3b82f6' },
   { id: 'cian',      name: 'Cian',      c: '#06b6d4' },
   { id: 'esmeralda', name: 'Esmeralda', c: '#10b981' },
   { id: 'ambar',     name: 'Ámbar',     c: '#f59e0b' },
@@ -51,8 +56,10 @@ export const DENSITIES = [['comfy', 'Cómodo'], ['compact', 'Compacto']];
 
 export const NAV_STYLES = [['pill', 'Píldora'], ['flat', 'Plano']];
 
+// De serie: el tema de la marca (identidad de dic 2026). Quien ya había
+// elegido su apariencia la conserva: solo cambia para quien no había tocado nada.
 export const DEFAULTS = Object.freeze({
-  theme: 'glass', accent: 'azul', pnl: 'clasico', cards: 'degradado', font: 'inter', density: 'comfy',
+  theme: 'tradinverso', accent: 'oro', pnl: 'clasico', cards: 'solido', font: 'inter', density: 'comfy',
   nav: 'pill',      // barra superior: píldora o plana
   // Columna "Mesa" (cuentas, regla del día): recogida por defecto en una
   // barrita de 58 px — muchos alumnos no usan cuentas y abierta quitaba
@@ -86,10 +93,25 @@ function readLocal() {
     const raw = localStorage.getItem(LS_KEY);
     if (raw) return sanitize(JSON.parse(raw));
   } catch (e) { /* corrupto → defaults */ }
-  // Migración del ajuste antiguo (solo oscuro/claro): claro → Light,
-  // oscuro → Liquid Glass (el nuevo tema por defecto).
+  // Sin apariencia guardada: quien venía del esquema claro sigue en Light (con
+  // su acento y tarjeta de siempre); el resto, el tema de serie.
   const legacy = storage.getTheme();
-  return { ...DEFAULTS, theme: legacy === 'light' ? 'light' : 'glass' };
+  return legacy === 'light' ? { ...DEFAULTS, theme: 'light', ...BASE_PRESET } : { ...DEFAULTS };
+}
+
+// Acento y tarjeta de los temas que no traen los suyos.
+const BASE_PRESET = Object.freeze({ accent: 'azul', cards: 'degradado' });
+
+// Parche para cambiar de tema: el tema nuevo trae su acento y su tarjeta, pero
+// solo pisa los que siguen como los puso el tema anterior (si el usuario eligió
+// otro acento, se respeta).
+export function themePatch(id) {
+  const patch = { theme: id };
+  if (!THEMES[id]) return patch;
+  const from = THEMES[prefs.theme].preset || BASE_PRESET;
+  const to = THEMES[id].preset || BASE_PRESET;
+  for (const k of Object.keys(to)) if (prefs[k] === from[k]) patch[k] = to[k];
+  return patch;
 }
 
 function writeLocal() {
@@ -142,7 +164,7 @@ export const appearance = {
   },
   reset() { return this.set({ ...DEFAULTS }); },
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-  // Resumen para la cabecera del panel: "Liquid Glass · Azul TV · Inter"
+  // Resumen para la cabecera del panel: "Tradinverso · Oro Tradinverso · Inter"
   summary() {
     const a = ACCENTS.find(x => x.id === prefs.accent);
     const f = FONTS.find(x => x.id === prefs.font);

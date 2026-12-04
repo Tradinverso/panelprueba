@@ -5,7 +5,7 @@ export function loginView(container) {
   container.innerHTML = `
     <div class="auth-card">
       <div class="auth-brand">
-        <img src="assets/logo-oscuro.png" alt="Tradinverso" class="auth-logo-img oscuro"
+        <img src="assets/marca/logo-color.svg" alt="Tradinverso" class="auth-logo-img marca" width="270" height="100"
              onerror="this.style.display='none';document.getElementById('logoSub').style.display='none';document.getElementById('logoFallback').style.display='flex';">
         <div class="auth-sub" id="logoSub">Trading Journal <span class="auth-ver">v${VERSION}</span></div>
         <div id="logoFallback" style="display:none;flex-direction:column;align-items:center;gap:12px;">

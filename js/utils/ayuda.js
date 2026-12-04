@@ -58,6 +58,7 @@ export const AYUDA_PAGINAS = {
         '<b>Mapa de calor</b>: tu resultado por día y hora, con lo más importante de tu Diagnóstico al lado.',
       ] },
       { t: '¿Cómo dejo de ver mis importes al compartir pantalla?', p: 'Pulsa <b>Ocultar P&L</b> en el Dashboard, o actívalo en Ajustes → Preferencias.' },
+      { t: '¿Puedo cambiar los colores de la app?', p: 'Sí, en Ajustes → Preferencias. El tema de serie es <b>Tradinverso</b>, en negro y oro, los colores de la marca. Los demás siguen ahí: Midnight, Onyx, Platinum, Light y los dos Liquid Glass. También puedes cambiar el color de acento, los colores de TP y SL y la letra.' },
     ],
   },
 
@@ -263,6 +264,11 @@ export const QUE_HA_CAMBIADO = [
 // ── Novedades: la más reciente arriba ───────────────────────────────────────
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 export const NOVEDADES = [
+  { fecha: '2026-12-04', titulo: 'Nueva imagen de Tradinverso', puntos: [
+    'El panel estrena el <b>logo nuevo</b>: en la barra de arriba, el inicio de sesión, la columna Hoy y el icono de la app.',
+    'Tema nuevo <b>Tradinverso</b>, en negro y oro, los colores de la marca. Es el de serie: si ya habías elegido tu apariencia, se respeta la tuya.',
+    'Los demás temas siguen ahí. Cámbialo cuando quieras en Ajustes → Preferencias.',
+  ] },
   { fecha: '2026-12-04', titulo: 'Firmas recomendadas', puntos: [
     'Tradeify sale de las <b>Firmas que usamos en Tradinverso</b>, en Cuentas y en la columna Hoy.',
   ] },

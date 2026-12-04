@@ -179,7 +179,7 @@ function showSplash() {
   el.id = 'boot-splash';
   el.className = 'boot-splash';
   el.innerHTML = `
-    <img src="assets/logo-oscuro.png" alt="Tradinverso" class="splash-logo oscuro"
+    <img src="assets/marca/logo-color.svg" alt="Tradinverso" class="splash-logo marca" width="270" height="100"
          onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'brand-logo',textContent:'T'}))">
     <div class="boot-splash-text">Cargando…</div>
   `;

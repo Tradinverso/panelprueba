@@ -3,7 +3,7 @@
 // Todo se aplica al instante; la vista de debajo se repinta (los gráficos
 // leen los colores del tema al crearse).
 
-import { appearance, THEMES, ACCENTS, PNL, FONTS, CARD_STYLES, DENSITIES, NAV_STYLES } from '../appearance.js';
+import { appearance, themePatch, THEMES, ACCENTS, PNL, FONTS, CARD_STYLES, DENSITIES, NAV_STYLES } from '../appearance.js';
 import { router } from '../router.js';
 import { showToast } from './toast.js';
 
@@ -49,7 +49,11 @@ function apply(patch, rerender) {
 // Clic sobre cualquier control de apariencia. Devuelve true si lo ha tratado.
 export function handleAppearanceClick(e, rerender) {
   const btn = e.target.closest('[data-set]');
-  if (btn) { apply({ [btn.dataset.set]: btn.dataset.val }, rerender); return true; }
+  if (btn) {
+    // El tema arrastra su acento y su tarjeta (themePatch); el resto, tal cual.
+    apply(btn.dataset.set === 'theme' ? themePatch(btn.dataset.val) : { [btn.dataset.set]: btn.dataset.val }, rerender);
+    return true;
+  }
   const tg = e.target.closest('[data-toggle]');
   if (tg) { apply({ [tg.dataset.toggle]: !appearance.get()[tg.dataset.toggle] }, rerender); return true; }
   if (e.target.closest('[data-reset]')) {
@@ -72,7 +76,7 @@ export function appearanceBodyHtml() {
 
   const themeOpts = Object.entries(THEMES).map(([id, t]) => `
     <button type="button" class="ap-opt ${p.theme === id ? 'on' : ''}" data-set="theme" data-val="${id}">
-      <span class="ap-thumb"><span class="f" style="background:${t.frame}"></span><span class="p" style="background:${t.bg}"><span class="c" style="background:${t.card}"></span></span></span>
+      <span class="ap-thumb"><span class="f" style="background:${t.frame}"></span><span class="p" style="background:${t.bg}"><span class="c" style="background:${t.chip || t.card}"></span></span></span>
       <span class="ap-name">${t.name}</span>
       <span class="ap-desc">${t.desc}</span>
     </button>`).join('');

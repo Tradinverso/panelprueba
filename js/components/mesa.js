@@ -326,8 +326,8 @@ export function renderMesa(container) {
       </section>` : ''}
       <a class="card mesa-cta mesa-cta-centro" href="${FORMACION_URL}" target="_blank" rel="noopener noreferrer" title="Cursos y directos de Tradinverso">
         <span class="mesa-cta-centro-in">
-          <img class="mesa-logo en-oscuro" src="assets/marca-simbolo.png" alt="" width="172" height="132">
-          <img class="mesa-logo en-claro" src="assets/marca-simbolo-claro.png" alt="" width="172" height="132">
+          <img class="mesa-logo en-oscuro" src="assets/marca/isotipo-oro.svg" alt="" width="128" height="100">
+          <img class="mesa-logo en-claro" src="assets/marca/isotipo-negro.svg" alt="" width="128" height="100">
           <span class="mesa-cta-text"><b>Formación</b><small>Cursos · directos</small></span>
         </span>
         <span class="mesa-cta-arrow">↗</span>

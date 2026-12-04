@@ -5,9 +5,9 @@
    Cómo funciona:
    - <html data-theme="dark|light">  → esquema (lo que ya existía; las
      hojas antiguas y heatmap.js siguen leyéndolo).
-   - <html data-skin="midnight|onyx|platinum|light|glass|glassLight">
+   - <html data-skin="tradinverso|midnight|onyx|platinum|light|glass|glassLight">
      → paleta de superficies. Sobrescribe los tokens de themes.css.
-   - <html data-accent="azul|cian|esmeralda|ambar|violeta|mono">
+   - <html data-accent="oro|azul|cian|esmeralda|ambar|violeta|mono">
    - <html data-pnl="clasico|daltonico|mono">   → colores TP / SL
    - <html data-cards="degradado|solido|cristal"> (no afecta a los glass)
    - <html data-font="inter|geist|jetbrains|fraunces">
@@ -39,6 +39,18 @@
 }
 
 /* ── Temas ──────────────────────────────────────────────────── */
+/* Tradinverso · negro y oro, los colores de la marca — POR DEFECTO.
+   Paleta del manual (dic 2026): negro #000, superficie #141414, texto
+   secundario #BDBDBD. Sus reglas propias van al final de esta hoja. */
+:root[data-skin="tradinverso"] {
+  --frame: #000000; --bg: #000000; --page-bg: #0a0a0a;
+  --surface: #141414; --card: #141414; --card2: #1f1f1f;
+  --text: #ffffff; --text-strong: #ffffff; --muted: #bdbdbd; --dim: #8c8c8c;
+  --border: rgba(255,255,255,0.10); --line: rgba(255,255,255,0.10);
+  --border-strong: rgba(255,255,255,0.22); --hover: rgba(255,255,255,0.06);
+  --glass: #141414; --glass-2: rgba(255,255,255,0.04); --glass-border: rgba(255,255,255,0.14);
+  --card-radius: 20px;
+}
 /* Midnight · negro puro */
 :root[data-skin="midnight"] {
   --frame: #050506; --bg: #0c0c0e; --page-bg: #0c0c0e;
@@ -75,7 +87,7 @@
   --border-strong: rgba(15,23,42,0.16); --hover: rgba(15,23,42,0.04);
   --glass: #ffffff; --glass-2: rgba(255,255,255,0.6); --glass-border: rgba(15,23,42,0.12);
 }
-/* Liquid Glass · cristal sobre luz de color (oscuro) — POR DEFECTO */
+/* Liquid Glass · cristal sobre luz de color (oscuro) */
 :root[data-skin="glass"] {
   --frame: radial-gradient(circle at 15% 0%, #1b2440 0%, #070a14 55%, #05060b 100%);
   --bg: #0b1020; --page-bg: rgba(255,255,255,0.025);
@@ -101,6 +113,10 @@
 /* ── Acento ─────────────────────────────────────────────────── */
 /* El cian es el "segundo acento" del diseño anterior (nav activo, foco,
    glows): se alinea con el acento elegido para que el cambio sea coherente. */
+/* Oro de la marca. Sobre blanco no se lee (1,5:1): en los temas claros el
+   acento baja a un oro oscuro para que los textos y enlaces sigan viéndose. */
+:root[data-accent="oro"]       { --accent: #FFC83A; --accent-bg: rgba(255,200,58,0.14); }
+:root[data-theme="light"][data-accent="oro"] { --accent: #9a6a00; --accent-bg: rgba(255,200,58,0.24); }
 :root[data-accent="azul"]      { --accent: #3b82f6; --accent-bg: rgba(59,130,246,0.15); }
 :root[data-accent="cian"]      { --accent: #06b6d4; --accent-bg: rgba(6,182,212,0.15); }
 :root[data-accent="esmeralda"] { --accent: #10b981; --accent-bg: rgba(16,185,129,0.15); }
@@ -387,3 +403,43 @@ a.btn { text-decoration: none; }
 :root[data-skin] .cs-val { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
 :root[data-skin] .cal-wrap { border-radius: 20px; border-color: var(--line); }
 :root[data-skin] .cal-btn { border-radius: 999px; border-color: var(--line); background: transparent; }
+
+/* ════════════════════════════════════════════════════════════════
+   Tema Tradinverso (identidad de dic 2026) — negro, oro y blanco
+   Del manual de marca: fondo negro y superficies #141414; el oro marca poco
+   (un botón, una palabra, un dato) y nunca va como texto sobre blanco;
+   titulares en Anton, en mayúsculas. El verde y el rojo se quedan: son datos
+   de trading, no marca.
+   ════════════════════════════════════════════════════════════════ */
+:root[data-skin="tradinverso"] { --card-shadow: none; }
+:root[data-skin="tradinverso"] .btn.primary { background: var(--accent); color: #000; }
+:root[data-skin="tradinverso"] .section-title::before { background: var(--accent); }
+:root[data-skin="tradinverso"] .page-header h1 { font-family: 'Anton', var(--font); font-weight: 400; font-size: 32px; line-height: 1.08; letter-spacing: .015em; text-transform: uppercase; }
+@media (max-width: 700px) { :root[data-skin="tradinverso"] .page-header h1 { font-size: 28px; } }
+/* Sin azul ni violeta de adorno: las tarjetas KPI «azul» y «violeta» llevan
+   la barra en oro y la cifra en blanco, y la tarjeta de Prop firms destaca en
+   oro en vez de en violeta. Los colores de cada estrategia no se tocan. */
+:root[data-skin="tradinverso"] .kpi-card.blue::before,
+:root[data-skin="tradinverso"] .kpi-card.purple::before { background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bg) 55%, transparent 100%); }
+:root[data-skin="tradinverso"] .kpi-value.blue,
+:root[data-skin="tradinverso"] .kpi-value.purple { color: var(--text); }
+:root[data-skin="tradinverso"] .mesa-cta-firmas { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)) !important; background-image: linear-gradient(135deg, var(--accent-bg) 0%, transparent 70%) !important; }
+:root[data-skin="tradinverso"] .mesa-rail-link[data-firmas] { background: var(--accent); color: #000; }
+:root[data-skin="tradinverso"] .mesa-cta-firmas:hover { border-color: color-mix(in srgb, var(--accent) 75%, transparent) !important; }
+:root[data-skin="tradinverso"] .auth-logo-img.marca,
+:root[data-skin="tradinverso"] .boot-splash .splash-logo.marca { background: transparent; border-color: transparent; box-shadow: none; padding: 4px 12px; }
+
+/* Pop-up de la cuenta (account.css): su caja trae paleta propia en azul noche;
+   aquí pasa a negro, con las ondas del banner en oro translúcido. */
+:root[data-skin="tradinverso"] .acc-box.dark {
+  --a-bg: #0a0a0a; --a-solid: #141414; --a-card: #141414; --a-text: #ffffff; --a-muted: #bdbdbd;
+  --a-ban1: #1c1c1c; --a-ban2: #0a0a0a;
+}
+:root[data-skin="tradinverso"] .acc-waves path { fill: rgba(255,200,58,.12); }
+:root[data-skin="tradinverso"] .acc-waves path:last-child { fill: rgba(255,200,58,.2); }
+
+/* Sobre oro, la letra va en negro (blanco sobre oro: 1,5:1). */
+:root[data-theme="dark"][data-accent="oro"] .rg-pill.cur,
+:root[data-theme="dark"][data-accent="oro"] .rg-tag-active,
+:root[data-theme="dark"][data-accent="oro"] .chk-row.on .chk-box { color: #000; }
+:root[data-theme="dark"][data-accent="oro"] .ap-switch.on span { background: #000; }
