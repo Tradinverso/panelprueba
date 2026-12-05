@@ -30,6 +30,14 @@ export const FIRMAS = [
     codigos: [{ codigo: 'kUFLQNSqcPrBZXrDVlTa', nota: 'Futuros' }],
     siglas: 'FTMO', fondo: '#0f1b2d',
   },
+  // Topstep (David, 5-dic-2026): de momento con el código de referido de su
+  // cuenta, sin enlace de afiliado (la solicitud de afiliado no tiene respuesta).
+  {
+    id: 'topstep', nombre: 'Topstep', mercados: ['Futuros'],
+    url: 'https://www.topstep.com/',
+    codigos: [{ codigo: 'DAVIDROSELLFX' }],
+    siglas: 'TS', fondo: '#000000',
+  },
   {
     id: 'orion', nombre: 'Orion Funded', mercados: ['CFD'],
     url: 'https://shop.orionfunded.com/?ref=10713',

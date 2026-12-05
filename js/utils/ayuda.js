@@ -265,9 +265,10 @@ export const QUE_HA_CAMBIADO = [
 // ── Novedades: la más reciente arriba ───────────────────────────────────────
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 export const NOVEDADES = [
-  { fecha: '2026-12-05', titulo: 'FTMO, en las firmas', puntos: [
-    '<b>FTMO</b> entra en las <b>Firmas que usamos en Tradinverso</b> (Cuentas), para CFDs y para Futuros.',
-    'Tiene un enlace para cada mercado y un código para pagar en Futuros.',
+  { fecha: '2026-12-05', titulo: 'FTMO y Topstep, en las firmas', puntos: [
+    '<b>FTMO</b> y <b>Topstep</b> entran en las <b>Firmas que usamos en Tradinverso</b> (Cuentas).',
+    'FTMO tiene un enlace para CFDs y otro para Futuros, y un código para pagar en Futuros.',
+    'Topstep, de Futuros, va con su código: ponlo al pagar.',
   ] },
   { fecha: '2026-12-05', titulo: 'Liquidez: la activa quien quiera', puntos: [
     'Cualquier alumno puede activar o desactivar la <b>Estrategia Liquidez</b> en Ajustes → Módulos, sea nuevo o antiguo.',
