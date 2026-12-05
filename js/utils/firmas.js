@@ -28,7 +28,7 @@ export const FIRMAS = [
     url: 'https://join.ftmo.com/kUFLQNSqcPrBZXrDVlTa',
     urlFuturos: 'https://join.ftmo.com/futures/kUFLQNSqcPrBZXrDVlTa',
     codigos: [{ codigo: 'kUFLQNSqcPrBZXrDVlTa', nota: 'Futuros' }],
-    siglas: 'FTMO', fondo: '#0f1b2d',
+    logo: 'assets/firmas/ftmo.png', lleno: true, fondo: '#262729',
   },
   // Topstep (David, 5-dic-2026): de momento con el código de referido de su
   // cuenta, sin enlace de afiliado (la solicitud de afiliado no tiene respuesta).
@@ -36,7 +36,7 @@ export const FIRMAS = [
     id: 'topstep', nombre: 'Topstep', mercados: ['Futuros'],
     url: 'https://www.topstep.com/',
     codigos: [{ codigo: 'DAVIDROSELLFX' }],
-    siglas: 'TS', fondo: '#000000',
+    logo: 'assets/firmas/topstep.png', lleno: true, fondo: '#000000',
   },
   {
     id: 'orion', nombre: 'Orion Funded', mercados: ['CFD'],
