@@ -6,8 +6,8 @@
 // destacada ocupa dos, así que el orden decide qué va en cada fila.
 // Orden de David (5-dic-2026), para que quepa en tres filas: arriba Earn2Trade
 // (la única destacada), The Trading Pit y My Funded Futures; luego Orion,
-// WSFunded, NYS y FundedNext; luego FTMO, Topstep y, la última, Tradecopia (el
-// copiador).
+// WSFunded, NYS y FundedNext; luego FTMO, Topstep, Apex y, la última,
+// Tradecopia (el copiador).
 //   mercados   'Futuros' y/o 'CFD' (los mismos valores que el tipo de cuenta)
 //   codigos    [{ codigo, nota }] — sin descuentos: cambian a menudo
 //   destacada  la que recomendamos primero (tarjeta grande, dos celdas). Va
@@ -78,6 +78,14 @@ export const FIRMAS = [
     codigos: [{ codigo: 'DAVIDROSELLFX' }],
     logo: 'assets/firmas/topstep.png', lleno: true, fondo: '#000000',
   },
+  // Apex: vuelve para completar la tercera fila (David, 5-dic-2026).
+  // PENDIENTE: va con el enlace a su web oficial, sin referido ni código, hasta
+  // que David confirme los suyos.
+  {
+    id: 'apex', nombre: 'Apex Trader Funding', mercados: ['Futuros'],
+    url: 'https://apextraderfunding.com/',
+    codigos: [], logo: 'assets/firmas/apex.png', lleno: true, fondo: '#050a2a',
+  },
   // El copiador, el último (David, 5-dic-2026).
   {
     id: 'tradecopia', nombre: 'Tradecopia', tipo: 'herramienta', descripcion: 'Copiador de cuentas', mercados: ['Futuros'],
@@ -91,12 +99,6 @@ export const FIRMAS = [
   //   id: 'alpha', nombre: 'Alpha Futures', mercados: ['Futuros'],
   //   url: 'https://app.alpha-futures.com/signup/Jose_David021098/',
   //   codigos: [{ codigo: 'Jose_David021098' }], logo: 'assets/firmas/alpha.png', lleno: true, fondo: '#06231a',
-  // },
-  // Apex (David, 5-dic-2026). Iba con el enlace a su web, sin referido ni código.
-  // {
-  //   id: 'apex', nombre: 'Apex Trader Funding', mercados: ['Futuros'],
-  //   url: 'https://apextraderfunding.com/',
-  //   codigos: [], logo: 'assets/firmas/apex.png', lleno: true, fondo: '#050a2a',
   // },
   // Tradeify (David, 4-dic-2026).
   // {

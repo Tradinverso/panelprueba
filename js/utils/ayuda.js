@@ -267,7 +267,7 @@ export const QUE_HA_CAMBIADO = [
 export const NOVEDADES = [
   { fecha: '2026-12-05', titulo: 'Firmas: nuevo orden', puntos: [
     '<b>The Trading Pit</b> y <b>My Funded Futures</b> pasan arriba, junto a Earn2Trade. Todas caben en tres filas.',
-    'Apex y Alpha Futures salen de las <b>Firmas que usamos en Tradinverso</b>.',
+    'Alpha Futures sale de las <b>Firmas que usamos en Tradinverso</b>.',
   ] },
   { fecha: '2026-12-05', titulo: 'FTMO y Topstep, en las firmas', puntos: [
     '<b>FTMO</b> y <b>Topstep</b> entran en las <b>Firmas que usamos en Tradinverso</b> (Cuentas).',
