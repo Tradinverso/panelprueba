@@ -30,7 +30,7 @@ import { FIRMAS } from '../utils/firmas.js';
 import { limiteSL, cortacircuitosActivo } from '../utils/breaker.js';
 
 // Botón «Prop firms»: lleva los logos de las primeras firmas de la lista (la
-// destacada primero) para que se reconozca de un vistazo; el resto, «+N».
+// destacadas primero) para que se reconozca de un vistazo; el resto, «+N».
 const LOGOS_CTA = 5;
 function firmasCtaHtml() {
   const firmas = FIRMAS.filter(f => f.tipo !== 'herramienta');

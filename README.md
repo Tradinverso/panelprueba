@@ -297,7 +297,8 @@ Hoy, desde el chip del Dashboard y desde el Calendario.
   nada: se calcula al vuelo. Para la columna, `sync.listStudents` trae también las reflexiones.
 - **Firmas que usamos** (al final de Cuentas): las prop firms y herramientas de la academia con su
   enlace de afiliado y su código, con filtro Futuros / CFDs. La lista está en `js/utils/firmas.js`
-  (añadir, quitar o cambiar una es editar una entrada) y los logos en `assets/firmas/`. No guarda
+  (añadir, quitar o cambiar una es editar una entrada; el orden de la lista es el de la rejilla,
+  con las destacadas, que ocupan dos celdas, primero) y los logos en `assets/firmas/`. No guarda
   nada en la cuenta del alumno y no se muestra cuando el admin está viendo a un alumno. No lleva
   descuentos a propósito: cambian a menudo. Si una firma da un enlace por mercado (FTMO), el de
   Futuros va en `urlFuturos` y la tarjeta enseña los dos botones. La columna Hoy tiene un botón "Prop firms" debajo de
