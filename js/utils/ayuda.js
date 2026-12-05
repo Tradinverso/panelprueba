@@ -201,6 +201,7 @@ export const AYUDA_PAGINAS = {
         'Al final de la página, filtrables por Futuros o CFDs.',
         '<b>Earn2Trade</b> es la empresa colaboradora oficial: la que recomendamos para escalar.',
         'Cada firma lleva su código con botón Copiar y el enlace a su web. Si no tiene código, entra desde el enlace.',
+        '<b>FTMO</b> tiene un enlace para CFDs y otro para Futuros: entra por el del mercado en el que vas a operar. Su código solo se pide al pagar en Futuros.',
       ] },
       { t: 'Si no llevas tus cuentas en la app', p: 'En Ajustes → Módulos puedes desactivar el <b>Seguimiento de trades en cuentas</b>. Las cuentas se quedan para la Contabilidad, sin equity. No se borra nada.' },
     ],
@@ -264,6 +265,10 @@ export const QUE_HA_CAMBIADO = [
 // ── Novedades: la más reciente arriba ───────────────────────────────────────
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 export const NOVEDADES = [
+  { fecha: '2026-12-05', titulo: 'FTMO, en las firmas', puntos: [
+    '<b>FTMO</b> entra en las <b>Firmas que usamos en Tradinverso</b> (Cuentas), para CFDs y para Futuros.',
+    'Tiene un enlace para cada mercado y un código para pagar en Futuros.',
+  ] },
   { fecha: '2026-12-05', titulo: 'Liquidez: la activa quien quiera', puntos: [
     'Cualquier alumno puede activar o desactivar la <b>Estrategia Liquidez</b> en Ajustes → Módulos, sea nuevo o antiguo.',
     'De serie viene <b>desactivada</b>. Solo viene activada si ya tienes algún trade de Liquidez, en el journal o en backtesting.',

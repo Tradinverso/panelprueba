@@ -23,12 +23,15 @@ export function irAFirmas() {
   location.hash = '#/cuentas';
 }
 
-// Logo y nombre también llevan al enlace de la firma.
-const enlace = f => `href="${esc(f.url)}" target="_blank" rel="noopener sponsored"`;
-// Sin logo todavía: sus siglas sobre la baldosa.
+// Logo y nombre también llevan al enlace de la firma. Si tiene uno aparte para
+// Futuros (`urlFuturos`), ese es el que vale con el filtro Futuros.
+const urlDe = f => (filtro === 'Futuros' && f.urlFuturos) || f.url;
+const enlace = (f, url = urlDe(f)) => `href="${esc(url)}" target="_blank" rel="noopener sponsored"`;
+// Sin logo todavía: sus siglas sobre la baldosa (más pequeñas si son largas).
+const siglasDe = f => f.siglas || f.nombre.slice(0, 2).toUpperCase();
 const logoHtml = (f, lazy) => `<a class="firma-logo${f.lleno ? ' lleno' : ''}" ${enlace(f)} style="background:${f.fondo || '#fff'}" title="Ir a ${esc(f.nombre)}">${f.logo
   ? `<img src="${esc(f.logo)}" alt="${esc(f.nombre)}"${lazy ? ' loading="lazy"' : ''}>`
-  : `<span class="firma-siglas">${esc(f.siglas || f.nombre.slice(0, 2).toUpperCase())}</span>`}</a>`;
+  : `<span class="firma-siglas${siglasDe(f).length > 2 ? ' largas' : ''}">${esc(siglasDe(f))}</span>`}</a>`;
 const nombreHtml = f => `<a class="firma-name" ${enlace(f)}>${esc(f.nombre)}</a>`;
 
 function codigosHtml(f) {
@@ -44,6 +47,16 @@ function codigosHtml(f) {
       <span class="firma-code-v">${esc(c.codigo)}</span>
       <span class="firma-code-a">Copiar</span>
     </button>`).join('')}</div>`;
+}
+
+// Un botón; dos (CFDs y Futuros) si la firma tiene un enlace para cada mercado
+// y no se está filtrando por uno de ellos.
+function botonesHtml(f) {
+  if (!f.urlFuturos || filtro !== 'all') return `<a class="btn firma-go" ${enlace(f)}>Ir a la web ${ic('enlace')}</a>`;
+  return `<div class="firma-gos">
+        <a class="btn firma-go" ${enlace(f, f.url)}>Web CFDs ${ic('enlace')}</a>
+        <a class="btn firma-go" ${enlace(f, f.urlFuturos)}>Web Futuros ${ic('enlace')}</a>
+      </div>`;
 }
 
 function tarjeta(f) {
@@ -72,7 +85,7 @@ function tarjeta(f) {
         </div>
       </div>
       ${codigosHtml(f)}
-      <a class="btn firma-go" ${enlace(f)}>Ir a la web ${ic('enlace')}</a>
+      ${botonesHtml(f)}
     </div>`;
 }
 

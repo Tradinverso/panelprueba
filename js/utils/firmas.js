@@ -7,6 +7,9 @@
 //   destacada  la que recomendamos primero (tarjeta grande); solo una.
 //              `insignia` y `lema` son los dos textos de esa tarjeta
 //   tipo       'firma' (por defecto) o 'herramienta'
+//   urlFuturos enlace de afiliado aparte para Futuros, si la firma da uno para
+//              cada mercado (FTMO). `url` queda para CFDs y la tarjeta enseña
+//              los dos botones; con el filtro Futuros manda este.
 //   logo       icono cuadrado en assets/firmas; `fondo` es el color de su baldosa
 //              y `lleno` marca los que ya traen fondo propio (sin margen).
 //              Sin logo todavía: `siglas` (se pintan sobre la baldosa)
@@ -17,6 +20,15 @@ export const FIRMAS = [
     insignia: 'Empresa colaboradora oficial', lema: 'La que recomendamos para escalar',
     url: 'https://www.earn2trade.com/?a_pid=davidrosellfx',
     codigos: [], logo: 'assets/firmas/earn2trade.png', fondo: '#ffffff',
+  },
+  // FTMO (David, 5-dic-2026): programa de afiliados Global, en EUR. Un enlace
+  // para CFDs y otro para Futuros; el código solo se pide al pagar en Futuros.
+  {
+    id: 'ftmo', nombre: 'FTMO', mercados: ['Futuros', 'CFD'],
+    url: 'https://join.ftmo.com/kUFLQNSqcPrBZXrDVlTa',
+    urlFuturos: 'https://join.ftmo.com/futures/kUFLQNSqcPrBZXrDVlTa',
+    codigos: [{ codigo: 'kUFLQNSqcPrBZXrDVlTa', nota: 'Futuros' }],
+    siglas: 'FTMO', fondo: '#0f1b2d',
   },
   {
     id: 'orion', nombre: 'Orion Funded', mercados: ['CFD'],
