@@ -5,7 +5,7 @@
 // también para las herramientas: la rejilla tiene cuatro columnas y cada
 // destacada ocupa dos, así que el orden decide qué va en cada fila.
 // Orden de David (5-dic-2026): arriba las dos destacadas; luego The Trading Pit,
-// Orion, WSFunded y NYS; luego Alpha, Tradecopia, FTMO y Topstep.
+// Orion, WSFunded y NYS; luego FundedNext, Tradecopia, FTMO y Topstep.
 //   mercados   'Futuros' y/o 'CFD' (los mismos valores que el tipo de cuenta)
 //   codigos    [{ codigo, nota }] — sin descuentos: cambian a menudo
 //   destacada  las que recomendamos primero (tarjeta grande, dos celdas). Van
@@ -56,9 +56,9 @@ export const FIRMAS = [
   },
   // ── Fila 3 ──
   {
-    id: 'alpha', nombre: 'Alpha Futures', mercados: ['Futuros'],
-    url: 'https://app.alpha-futures.com/signup/Jose_David021098/',
-    codigos: [{ codigo: 'Jose_David021098' }], logo: 'assets/firmas/alpha.png', lleno: true, fondo: '#06231a',
+    id: 'fundednext', nombre: 'FundedNext', mercados: ['Futuros', 'CFD'],
+    url: 'https://fundednext.com/?fpr=INVERSO',
+    codigos: [{ codigo: 'INVERSO' }], logo: 'assets/firmas/fundednext.png', lleno: true, fondo: '#ffffff',
   },
   {
     id: 'tradecopia', nombre: 'Tradecopia', tipo: 'herramienta', descripcion: 'Copiador de cuentas', mercados: ['Futuros'],
@@ -82,16 +82,14 @@ export const FIRMAS = [
     codigos: [{ codigo: 'DAVIDROSELLFX' }],
     logo: 'assets/firmas/topstep.png', lleno: true, fondo: '#000000',
   },
-  // ── Fuera de las tres filas ──
-  // FundedNext: David no la nombró al reordenar (5-dic-2026); queda al final
-  // hasta que diga dónde va o si sale.
-  {
-    id: 'fundednext', nombre: 'FundedNext', mercados: ['Futuros', 'CFD'],
-    url: 'https://fundednext.com/?fpr=INVERSO',
-    codigos: [{ codigo: 'INVERSO' }], logo: 'assets/firmas/fundednext.png', lleno: true, fondo: '#ffffff',
-  },
   // ── Retiradas. Para recuperar una, quitar el comentario; su logo sigue en
   //    assets/firmas ──
+  // Alpha Futures (David, 5-dic-2026).
+  // {
+  //   id: 'alpha', nombre: 'Alpha Futures', mercados: ['Futuros'],
+  //   url: 'https://app.alpha-futures.com/signup/Jose_David021098/',
+  //   codigos: [{ codigo: 'Jose_David021098' }], logo: 'assets/firmas/alpha.png', lleno: true, fondo: '#06231a',
+  // },
   // Apex (David, 5-dic-2026). Iba con el enlace a su web, sin referido ni código.
   // {
   //   id: 'apex', nombre: 'Apex Trader Funding', mercados: ['Futuros'],
