@@ -235,7 +235,7 @@ function paintStudents(container, students) {
             <th>Nivel</th>
             ${esAdmin() ? `<th title="Puede dar de alta alumnos y ver el listado, sin ver resultados">Crea alumnos</th>
             <th title="Equipo de Tradinverso: ve Mis Alumnos, Stats grupales y los datos de todos los alumnos (dashboard, trades, backtesting, cuentas, diario), en solo lectura">Equipo</th>
-            <th title="Estrategia Liquidez activada para este alumno. Desactivada, no la ve y sus trades de Liquidez no cuentan en sus resultados (no se borran).">Liquidez</th>` : ''}
+            <th title="Estrategia Liquidez activada para este alumno. De serie, solo si tiene trades de Liquidez. Desactivada, no la ve y sus trades de Liquidez no cuentan en sus resultados (no se borran).">Liquidez</th>` : ''}
             <th>Trades</th>
             <th>WR <span style="color:var(--muted);font-weight:400;">(global · estrategias)</span></th>
             <th>P&L acum. <span style="color:var(--muted);font-weight:400;">(sist · real)</span></th>
@@ -414,7 +414,9 @@ function escAttr(s) {
 
 function row(s) {
   const tr = tradesDe(s);
-  const liq = liquidezActivaDe(s.profile);
+  // Aquí solo están los trades del journal: un alumno con Liquidez solo en
+  // backtesting sale desmarcado, aunque él la vea activada.
+  const liq = liquidezActivaDe(s.profile, s.trades);
   const counts = tradeCounts(tr);
   const wr = winrate(tr);
   const pnl = pnlPct(tr);

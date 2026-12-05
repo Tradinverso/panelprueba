@@ -83,7 +83,7 @@ export const AYUDA_PAGINAS = {
       ] },
       { t: 'El resumen de la derecha', p: 'Se actualiza mientras escribes y te dice qué campos obligatorios faltan antes de poder guardar.' },
       { t: 'Si tienes el cortacircuitos activado', p: 'Al guardar el SL que lleva una cuenta a tu límite del día, sale un aviso de parar. Y si el trade va a una cuenta que ya está parada hoy, la confirmación te lo advierte antes de guardar.' },
-      { t: '¿Y la estrategia Liquidez?', p: 'Ya no forma parte de la formación, así que es opcional: se activa o se desactiva en Ajustes → Módulos. Si ya la usabas antes de esta versión, la tienes activada. Si eres nuevo, viene desactivada y puedes activarla ahí cuando quieras.' },
+      { t: '¿Y la estrategia Liquidez?', p: 'Ya no forma parte de la formación, así que es opcional: se activa o se desactiva en Ajustes → Módulos. Viene desactivada, salvo que ya tengas algún trade de Liquidez (en el journal o en backtesting): entonces viene activada para que sigas viendo lo que apuntaste.' },
     ],
   },
 
@@ -119,7 +119,7 @@ export const AYUDA_PAGINAS = {
         'Lo que antes era «Nasdaq» es ahora NQ Nueva York: tus trades siguen ahí.',
       ] },
       { t: 'Qué encuentras en cada una', p: 'Filtros, KPI, rendimiento por par, zona, entrada y modelo, Long frente a Short, timing, mapa de calor, duración y la tabla de trades.' },
-      { t: '¿He perdido mis trades de Liquidez?', p: 'No, tus trades siguen guardados. Activa <b>Estrategia Liquidez</b> en Ajustes → Módulos y vuelve a aparecer su pestaña. Para los alumnos nuevos viene desactivada, porque ya no forma parte de la formación, pero pueden activarla ahí mismo.' },
+      { t: '¿He perdido mis trades de Liquidez?', p: 'No, tus trades siguen guardados. Si tienes trades de Liquidez, la estrategia viene activada; si la desactivaste, actívala en <b>Ajustes → Módulos</b> y vuelve a aparecer su pestaña.' },
     ],
   },
 
@@ -266,7 +266,7 @@ export const QUE_HA_CAMBIADO = [
 export const NOVEDADES = [
   { fecha: '2026-12-05', titulo: 'Liquidez: la activa quien quiera', puntos: [
     'Cualquier alumno puede activar o desactivar la <b>Estrategia Liquidez</b> en Ajustes → Módulos, sea nuevo o antiguo.',
-    'De serie sigue igual: activada para quien ya la usaba y desactivada para los alumnos nuevos.',
+    'De serie viene <b>desactivada</b>. Solo viene activada si ya tienes algún trade de Liquidez, en el journal o en backtesting.',
   ] },
   { fecha: '2026-12-04', titulo: 'Nueva imagen de Tradinverso', puntos: [
     'El panel estrena el <b>logo nuevo</b>: en la barra de arriba, el inicio de sesión, la columna Hoy y el icono de la app.',

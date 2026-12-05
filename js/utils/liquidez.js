@@ -2,18 +2,17 @@
 // opcional. No se borra nada: trades, backtests y resultados se quedan; lo que
 // cambia es si se enseña y si cuenta en los resultados.
 //
-// Cualquier alumno puede encenderla o apagarla en Ajustes → Módulos (David,
-// 5-dic-2026; antes los nuevos no tenían interruptor). La fecha de corte solo
-// decide cómo viene DE SERIE:
-//   · Antiguo  = alta ANTERIOR al día del paso a producción (LIQUIDEZ_CORTE).
-//                Viene activada.
-//   · Nuevo    = alta desde ese día. Viene desactivada.
-//   · `profile.liquidez` (true / false) manda sobre la fecha: lo cambia el
-//     propio alumno o el admin (Mis Alumnos).
-//
-// Sin fecha de corte (null), todos los alumnos actuales cuentan como antiguos.
+// Cualquier alumno puede encenderla o apagarla en Ajustes → Módulos. De serie
+// (David, 5-dic-2026) viene DESACTIVADA, salvo que el alumno tenga algún trade
+// de Liquidez, en el journal o en backtesting: entonces viene activada, para
+// que no deje de ver lo que ya apuntó. Lo decide el contenido, no la fecha de
+// alta, y vale igual para alumnos antiguos y nuevos.
+//   · `profile.liquidez` (true / false) manda sobre lo de serie: lo cambia el
+//     propio alumno (Ajustes → Módulos) o el admin (Mis Alumnos).
 
-// 'AAAA-MM-DD'. Se rellena el día que el cambio pase a producción.
+// 'AAAA-MM-DD'. Se rellena el día que el cambio pase a producción. Ya NO decide
+// nada de Liquidez: solo qué aviso sale al entrar (components/ayuda.js: «Qué ha
+// cambiado» para el antiguo, «Primeros pasos» para el nuevo).
 export const LIQUIDEZ_CORTE = null;
 
 // createdAt llega como Timestamp de Firestore, Date, número o texto.
@@ -36,16 +35,24 @@ export function esAntiguo(profile, corte = LIQUIDEZ_CORTE) {
   return t < Date.parse(corte + 'T00:00:00');
 }
 
-// ¿La tiene activa ahora mismo?
-export function liquidezActivaDe(profile, corte = LIQUIDEZ_CORTE) {
+// ¿Hay algún trade de Liquidez en alguna de estas listas (journal, backtests)?
+export function tieneTradesLiquidez(...listas) {
+  return listas.some(l => Array.isArray(l) && l.some(t => t && t.sheet === 'LIQUIDEZ'));
+}
+
+// ¿La tiene activa ahora mismo? Lo elegido manda; si no ha elegido nada, solo
+// si tiene trades de Liquidez (journal o backtesting).
+export function liquidezActivaDe(profile, trades = [], backtests = []) {
   if (profile && profile.liquidez === true) return true;
   if (profile && profile.liquidez === false) return false;
-  return esAntiguo(profile, corte);
+  return tieneTradesLiquidez(trades, backtests);
 }
 
 // Trades de un alumno tal como él los ve en sus resultados: sin Liquidez si la
-// tiene desactivada. Para Mis Alumnos y Stats grupales.
-export function tradesSegunLiquidez(trades, profile, corte = LIQUIDEZ_CORTE) {
+// tiene desactivada. Para Mis Alumnos y Stats grupales, que solo tienen los
+// trades del journal (no los backtests): no cambia nada, porque sin trades de
+// Liquidez en el journal no hay nada que quitar.
+export function tradesSegunLiquidez(trades, profile) {
   const lista = trades || [];
-  return liquidezActivaDe(profile, corte) ? lista : lista.filter(t => t.sheet !== 'LIQUIDEZ');
+  return liquidezActivaDe(profile, lista) ? lista : lista.filter(t => t.sheet !== 'LIQUIDEZ');
 }

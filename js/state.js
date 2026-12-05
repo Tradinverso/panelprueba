@@ -981,7 +981,8 @@ export const state = {
   perfilActual() {
     return (this.viewAsUid && this.viewAsProfile) ? this.viewAsProfile : auth.profile;
   },
-  liquidezActiva() { return liquidezActivaDe(this.perfilActual()); },
+  // De serie, activa solo si hay trades de Liquidez (journal o backtesting).
+  liquidezActiva() { return liquidezActivaDe(this.perfilActual(), this.trades, this.backtests); },
   // Trades y backtests para las vistas de RESULTADOS: sin Liquidez si está
   // desactivada. `trades` y `backtests` siguen completos: los usan guardar,
   // importar, exportar, el backup y las cuentas (su saldo es dinero real).

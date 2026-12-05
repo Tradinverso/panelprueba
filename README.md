@@ -253,7 +253,7 @@ Importar (`#/importar`) y Tabla (`#/tabla`) siguen siendo pantallas, enlazadas d
 - **Aviso al entrar** (`maybeShowAviso`, sustituye al antiguo aviso de novedades): sale en cada
   carga de la app hasta «No volver a mostrar», que se guarda en el perfil (`profile.avisoOculto =
   AVISO_ID`, campo que el alumno puede escribir; vale en todos sus dispositivos). Alumno de antes
-  del corte (`esAntiguo`, la misma fecha que Liquidez en `js/utils/liquidez.js`) → «Qué ha
+  del corte (`esAntiguo`, con `LIQUIDEZ_CORTE` de `js/utils/liquidez.js`, que ya solo sirve para esto) → «Qué ha
   cambiado»; alumno nuevo → «Primeros pasos». No sale al admin ni en «Ver como». Para un aviso
   nuevo, cambiar `AVISO_ID`.
 - **Norma**: cada cambio de la app actualiza su ayuda y añade una línea a `NOVEDADES` en el mismo
@@ -405,10 +405,11 @@ Hoy, desde el chip del Dashboard y desde el Calendario.
   no se tocan. `esNQ(sheet)` agrupa a las dos para el par fijo "NQ" y los importadores. En el
   Excel exportado, NQ Nueva York sigue en la pestaña "Nasdaq" y NQ Londres va en "NQ Londres".
 - **Liquidez retirada** (`js/utils/liquidez.js`): no se borra nada, pero solo se enseña y cuenta
-  para quien la tiene activa. Cualquier alumno puede activarla o desactivarla en Ajustes → Módulos;
-  la fecha solo decide cómo viene de serie: activada para el antiguo (alta anterior a
-  `LIQUIDEZ_CORTE`, que se rellena el día del paso a producción; vacío = todos antiguos) y
-  desactivada para el nuevo. El campo opcional `liquidez` del perfil manda sobre la fecha. Desactivada, desaparece de pestañas,
+  para quien la tiene activa. Cualquier alumno puede activarla o desactivarla en Ajustes → Módulos.
+  De serie viene desactivada, salvo que tenga algún trade de Liquidez en el journal o en
+  backtesting (`tieneTradesLiquidez`); no depende de la fecha de alta. El campo opcional
+  `liquidez` del perfil manda sobre lo de serie. En Mis Alumnos solo están los trades del
+  journal: un alumno con Liquidez solo en backtesting sale ahí desmarcado. Desactivada, desaparece de pestañas,
   rutas, Nuevo trade y filtros (`sheetsVisibles()`), y las vistas de resultados leen
   `state.tradesVista` / `state.backtestsVista` (sin Liquidez). `state.trades` sigue completo: lo
   usan guardar, importar, exportar, el backup y las cuentas, cuyo saldo es dinero real.
