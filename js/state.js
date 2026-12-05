@@ -10,7 +10,7 @@ import { sync } from './sync.js';
 import { auth } from './auth.js';
 import { convertTradesTz, DEFAULT_TZ } from './utils/timezone.js';
 import { unidadesRotacion, unidadActiva } from './utils/futures-risk.js';
-import { liquidezActivaDe, liquidezDisponible } from './utils/liquidez.js';
+import { liquidezActivaDe } from './utils/liquidez.js';
 import { setProveedorLiquidez } from './utils/strategy-config.js';
 
 const SENS_VALID = new Set([
@@ -976,13 +976,12 @@ export const state = {
     return !(this.config && this.config.contabilidad === false);
   },
 
-  // ── Estrategia Liquidez (retirada para los nuevos, ver utils/liquidez.js) ──
+  // ── Estrategia Liquidez (módulo opcional, ver utils/liquidez.js) ──
   // El perfil que manda es el del alumno que se está viendo, o el propio.
   perfilActual() {
     return (this.viewAsUid && this.viewAsProfile) ? this.viewAsProfile : auth.profile;
   },
   liquidezActiva() { return liquidezActivaDe(this.perfilActual()); },
-  liquidezDisponible() { return liquidezDisponible(this.perfilActual()); },
   // Trades y backtests para las vistas de RESULTADOS: sin Liquidez si está
   // desactivada. `trades` y `backtests` siguen completos: los usan guardar,
   // importar, exportar, el backup y las cuentas (su saldo es dinero real).

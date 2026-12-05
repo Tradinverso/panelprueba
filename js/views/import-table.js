@@ -18,7 +18,7 @@ function avisoLiquidez(trades, added) {
   if (!added || state.liquidezActiva()) return;
   const n = trades.filter(t => t && t.sheet === 'LIQUIDEZ').length;
   if (!n) return;
-  showToast(`Hay ${n} trade${n === 1 ? '' : 's'} de Liquidez en lo importado. Están guardados, pero no se ven ni cuentan mientras tengas Liquidez desactivada${state.liquidezDisponible() ? ' (Ajustes → Módulos)' : ''}.`, { duration: 9000 });
+  showToast(`Hay ${n} trade${n === 1 ? '' : 's'} de Liquidez en lo importado. Están guardados, pero no se ven ni cuentan mientras tengas Liquidez desactivada (Ajustes → Módulos).`, { duration: 9000 });
 }
 let rows = [];   // array of { [key]: value }
 let lastContextUid = null;  // last user the rows were prepared for

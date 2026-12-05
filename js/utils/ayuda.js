@@ -83,7 +83,7 @@ export const AYUDA_PAGINAS = {
       ] },
       { t: 'El resumen de la derecha', p: 'Se actualiza mientras escribes y te dice qué campos obligatorios faltan antes de poder guardar.' },
       { t: 'Si tienes el cortacircuitos activado', p: 'Al guardar el SL que lleva una cuenta a tu límite del día, sale un aviso de parar. Y si el trade va a una cuenta que ya está parada hoy, la confirmación te lo advierte antes de guardar.' },
-      { t: '¿Y la estrategia Liquidez?', p: 'Solo la ven los alumnos que ya la usaban antes de esta versión, y solo si la tienen activada en Ajustes → Módulos. Si eres nuevo, no la verás: ya no forma parte de la formación.' },
+      { t: '¿Y la estrategia Liquidez?', p: 'Ya no forma parte de la formación, así que es opcional: se activa o se desactiva en Ajustes → Módulos. Si ya la usabas antes de esta versión, la tienes activada. Si eres nuevo, viene desactivada y puedes activarla ahí cuando quieras.' },
     ],
   },
 
@@ -119,7 +119,7 @@ export const AYUDA_PAGINAS = {
         'Lo que antes era «Nasdaq» es ahora NQ Nueva York: tus trades siguen ahí.',
       ] },
       { t: 'Qué encuentras en cada una', p: 'Filtros, KPI, rendimiento por par, zona, entrada y modelo, Long frente a Short, timing, mapa de calor, duración y la tabla de trades.' },
-      { t: '¿He perdido mis trades de Liquidez?', p: 'No. Si ya usabas Liquidez antes de esta versión, tus trades siguen guardados. Activa <b>Estrategia Liquidez</b> en Ajustes → Módulos y vuelve a aparecer su pestaña. Los alumnos nuevos no tienen Liquidez: ya no forma parte de la formación.' },
+      { t: '¿He perdido mis trades de Liquidez?', p: 'No, tus trades siguen guardados. Activa <b>Estrategia Liquidez</b> en Ajustes → Módulos y vuelve a aparecer su pestaña. Para los alumnos nuevos viene desactivada, porque ya no forma parte de la formación, pero pueden activarla ahí mismo.' },
     ],
   },
 
@@ -264,6 +264,10 @@ export const QUE_HA_CAMBIADO = [
 // ── Novedades: la más reciente arriba ───────────────────────────────────────
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 export const NOVEDADES = [
+  { fecha: '2026-12-05', titulo: 'Liquidez: la activa quien quiera', puntos: [
+    'Cualquier alumno puede activar o desactivar la <b>Estrategia Liquidez</b> en Ajustes → Módulos, sea nuevo o antiguo.',
+    'De serie sigue igual: activada para quien ya la usaba y desactivada para los alumnos nuevos.',
+  ] },
   { fecha: '2026-12-04', titulo: 'Nueva imagen de Tradinverso', puntos: [
     'El panel estrena el <b>logo nuevo</b>: en la barra de arriba, el inicio de sesión, la columna Hoy y el icono de la app.',
     'Tema nuevo <b>Tradinverso</b>, en negro y oro, los colores de la marca. Es el de serie: si ya habías elegido tu apariencia, se respeta la tuya.',

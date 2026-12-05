@@ -376,8 +376,8 @@ function modulos(body) {
   const conta = state.contabilidadActiva();
   const liq = state.liquidezActiva();
   body.innerHTML = card(`
-    ${state.liquidezDisponible() ? fila('Estrategia Liquidez', 'Ya no forma parte de la formación, pero puedes seguir usándola. Desactivada, desaparece de Nuevo trade, Estrategias y Backtesting, y sus trades <strong>dejan de contar en tus resultados</strong>. No se borra nada: al activarla vuelve todo. Tus cuentas siguen contando esos trades, porque su saldo es real.',
-      `<button type="button" class="ap-switch ${liq ? 'on' : ''}" role="switch" aria-checked="${liq}" aria-label="Estrategia Liquidez" id="accLiq"><span></span></button>`) : ''}
+    ${fila('Estrategia Liquidez', 'Ya no forma parte de la formación, pero puedes usarla si quieres. Desactivada, desaparece de Nuevo trade, Estrategias y Backtesting, y sus trades <strong>dejan de contar en tus resultados</strong>. No se borra nada: al activarla vuelve todo. Tus cuentas siguen contando esos trades, porque su saldo es real.',
+      `<button type="button" class="ap-switch ${liq ? 'on' : ''}" role="switch" aria-checked="${liq}" aria-label="Estrategia Liquidez" id="accLiq"><span></span></button>`)}
     ${fila('Seguimiento de trades en cuentas', 'Asignas cada trade a tus cuentas para ver su <strong>equity, drawdown y racha</strong> en Cuentas y en la columna Hoy. Si no lo llevas, desactívalo: las cuentas se quedan para la Contabilidad, sin equity. No se borra nada.',
       `<select class="select" id="accSeg">${[['ambos', 'CFD y Futuros'], ['CFD', 'Solo CFD'], ['Futuros', 'Solo Futuros'], ['off', 'Desactivado']]
         .map(([v, l]) => `<option value="${v}" ${seg === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}

@@ -1,12 +1,15 @@
-// Estrategia Liquidez: retirada para los alumnos nuevos, disponible para los
-// antiguos. No se borra nada: trades, backtests y resultados se quedan; lo que
+// Estrategia Liquidez: ya no forma parte de la formación, así que es un módulo
+// opcional. No se borra nada: trades, backtests y resultados se quedan; lo que
 // cambia es si se enseña y si cuenta en los resultados.
 //
+// Cualquier alumno puede encenderla o apagarla en Ajustes → Módulos (David,
+// 5-dic-2026; antes los nuevos no tenían interruptor). La fecha de corte solo
+// decide cómo viene DE SERIE:
 //   · Antiguo  = alta ANTERIOR al día del paso a producción (LIQUIDEZ_CORTE).
-//                La ve por defecto y puede apagarla o encenderla.
-//   · Nuevo    = alta desde ese día. No la ve ni tiene interruptor.
+//                Viene activada.
+//   · Nuevo    = alta desde ese día. Viene desactivada.
 //   · `profile.liquidez` (true / false) manda sobre la fecha: lo cambia el
-//     propio alumno antiguo (Ajustes → Módulos) o el admin a cualquiera.
+//     propio alumno o el admin (Mis Alumnos).
 //
 // Sin fecha de corte (null), todos los alumnos actuales cuentan como antiguos.
 
@@ -31,12 +34,6 @@ export function esAntiguo(profile, corte = LIQUIDEZ_CORTE) {
   const t = aMs(profile && profile.createdAt);
   if (t == null) return true;
   return t < Date.parse(corte + 'T00:00:00');
-}
-
-// ¿Puede este alumno encender o apagar Liquidez? (¿se le enseña el interruptor?)
-export function liquidezDisponible(profile, corte = LIQUIDEZ_CORTE) {
-  if (profile && profile.liquidez === true) return true;   // se la activó el admin
-  return esAntiguo(profile, corte);
 }
 
 // ¿La tiene activa ahora mismo?
