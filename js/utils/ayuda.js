@@ -199,7 +199,7 @@ export const AYUDA_PAGINAS = {
       { t: 'Retiros', p: 'Al registrar un retiro, la app te pide el saldo con el que queda la cuenta. Así el equity cuadra con lo que ves en tu prop firm.' },
       { t: 'Firmas que usamos en Tradinverso', lista: [
         'Al final de la página, filtrables por Futuros o CFDs.',
-        'Arriba, las dos que recomendamos: <b>Earn2Trade</b>, la empresa colaboradora oficial, y <b>My Funded Futures</b>.',
+        '<b>Earn2Trade</b> es la empresa colaboradora oficial: la que recomendamos para escalar.',
         'Cada firma lleva su código con botón Copiar y el enlace a su web. Si no tiene código, entra desde el enlace.',
         '<b>FTMO</b> tiene un enlace para CFDs y otro para Futuros: entra por el del mercado en el que vas a operar. Su código solo se pide al pagar en Futuros.',
       ] },
@@ -266,7 +266,7 @@ export const QUE_HA_CAMBIADO = [
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 export const NOVEDADES = [
   { fecha: '2026-12-05', titulo: 'Firmas: nuevo orden', puntos: [
-    '<b>My Funded Futures</b> pasa arriba, destacada junto a Earn2Trade.',
+    '<b>The Trading Pit</b> y <b>My Funded Futures</b> pasan arriba, junto a Earn2Trade. Todas caben en tres filas.',
     'Apex y Alpha Futures salen de las <b>Firmas que usamos en Tradinverso</b>.',
   ] },
   { fecha: '2026-12-05', titulo: 'FTMO y Topstep, en las firmas', puntos: [

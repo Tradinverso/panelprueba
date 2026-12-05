@@ -1,5 +1,5 @@
 // Bloque "Firmas que usamos en Tradinverso" de la vista Cuentas: una rejilla de
-// cuatro columnas en la que cada destacada ocupa dos celdas. Las destacadas van
+// cuatro columnas en la que la destacada ocupa dos celdas. La destacada va
 // primero; el resto, firmas y herramientas, en el orden de js/utils/firmas.js.
 // Los datos están en js/utils/firmas.js.
 
