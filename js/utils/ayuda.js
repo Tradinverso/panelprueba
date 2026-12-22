@@ -160,6 +160,13 @@ export const AYUDA_PAGINAS = {
         'Si repasaste un día y no hubo trade, márcalo como <b>día sin trade</b>. Así sabes qué días ya están backtesteados y cuáles te faltan. No cambia tus estadísticas.',
       ] },
       { t: 'Varias zonas', p: 'Si coinciden varias, márcalas todas. La primera que pulsas es la principal y es la única que cuenta en las estadísticas por zona.' },
+      { t: 'Borrar el backtesting', lista: [
+        'Uno suelto: ábrelo en la lista y bórralo.',
+        'Todos los de una estrategia: al final de su pestaña, <b>Borrar todos los backtests de…</b>. Sus no tomados y las demás estrategias no se tocan.',
+        'Todos los no tomados: al final de la pestaña <b>No tomados</b>.',
+        'Todo el backtesting de golpe: pestaña <b>Importar</b> → Mantenimiento.',
+        'Tu journal real nunca se toca. Lo borrado no se puede recuperar.',
+      ] },
     ],
   },
 
@@ -296,6 +303,10 @@ export const QUE_HA_CAMBIADO = [
 // Cada cambio de la app añade aquí su línea, en el mismo commit.
 // `equipo: true` = solo la ven el admin y el equipo (cambios de Mis Alumnos…).
 export const NOVEDADES = [
+  { fecha: '2026-12-22', titulo: 'Borrar el backtesting de una estrategia', puntos: [
+    'Al final de cada estrategia de Backtesting hay un botón para <b>borrar todos sus backtests</b> de golpe, y en No tomados otro para borrar todos los no tomados. Antes solo estaba en Importar → Mantenimiento.',
+    'Pide confirmación y no toca tu journal real.',
+  ] },
   { fecha: '2026-12-22', titulo: 'Código de Earn2Trade', puntos: [
     'La tarjeta de <b>Earn2Trade</b> (Cuentas → Firmas que usamos) lleva ahora el código <b>DAVIDROSELLFX</b>, con su botón Copiar.',
   ] },

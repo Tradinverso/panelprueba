@@ -23,6 +23,7 @@ import { backtestTabs } from '../components/backtest-tabs.js';
 import { openBacktestFormModal } from '../components/backtest-form-modal.js';
 import { openViewTradeModal } from '../components/trade-view-modal.js';
 import { calendarioBtHtml, pintarCalendarioBt } from '../components/backtest-calendar.js';
+import { openModal } from '../components/modal.js';
 import {
   newPeriod, monthsOf, inPeriod, periodActive, clampPeriod, periodHtml, wirePeriod,
 } from '../components/period-filter.js';
@@ -303,6 +304,12 @@ function render(container, sheet) {
 
     <div class="section-title">Backtests (${all.length})</div>
     <div id="btTable"></div>
+    ${state.soloLectura() ? '' : `<div class="bt-borrar">
+      <button type="button" class="btn-link danger" id="btBorrarTodo">${esNoTomados
+        ? `Borrar todos los no tomados (${allSheet.length})`
+        : `Borrar todos los backtests de ${meta.label} (${allSheet.length})`}</button>
+      <span>Para empezar de cero o reimportar. Tu journal real no se toca.</span>
+    </div>`}
   `;
 
   wire(container, sheet);
@@ -372,7 +379,36 @@ function pintarCalendario(container, sheet, trades) {
   });
 }
 
+// Borrar de golpe lo de esta pestaña (David, 22-dic-2026): antes solo estaba
+// en Importar → Mantenimiento y no se encontraba. Mismas funciones y mismo
+// alcance que allí: en una estrategia, sus TOMADOS; en No tomados, todos los
+// no tomados. No mira los filtros: borra la pestaña entera.
+function confirmarBorrado(container, sheet) {
+  const esNT = sheet === 'NO_TOMADOS';
+  const n = esNT
+    ? state.backtests.filter(b => b.not_taken === true).length
+    : state.backtests.filter(b => b.sheet === sheet && b.not_taken !== true).length;
+  if (!n) return;
+  const nombre = esNT ? 'no tomados' : `backtests de ${STRATEGIES[sheet].label}`;
+  openModal({
+    title: `Borrar todos los ${nombre}`,
+    body: `Vas a eliminar <strong>${n} ${esNT ? (n === 1 ? 'trade no tomado' : 'trades no tomados') : (n === 1 ? 'backtest' : 'backtests')}</strong>${esNT ? ', de todas las estrategias' : ` de ${STRATEGIES[sheet].label}`}.
+           ${esNT ? 'El resto del backtesting' : 'Sus no tomados, las demás estrategias'} y <strong>tu journal real</strong> no se tocan.
+           Esta acción <strong>no se puede deshacer</strong>. ¿Continuar?`,
+    actions: [
+      { label: 'Cancelar', onClick: close => close() },
+      { label: `Sí, borrar ${n}`, variant: 'danger', onClick: close => {
+        if (esNT) state.removeNotTakenBacktests(); else state.removeBacktestsBySheet(sheet);
+        close();
+        render(container, sheet);
+      } },
+    ],
+  });
+}
+
 function wire(container, sheet) {
+  const borrar = container.querySelector('#btBorrarTodo');
+  if (borrar) borrar.addEventListener('click', () => confirmarBorrado(container, sheet));
   const btn = container.querySelector('#btNewBtn');
   if (btn) btn.addEventListener('click', () => {
     if (sheet === 'NO_TOMADOS') {
