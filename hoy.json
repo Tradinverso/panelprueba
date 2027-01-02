@@ -1,0 +1,104 @@
+{
+ "updatedAt": "2027-01-02T13:28:58.137Z",
+ "news": [
+  {
+   "t": "2026-12-30T19:00:00.000Z",
+   "cur": "USD",
+   "title": "FOMC Meeting Minutes",
+   "forecast": "",
+   "previous": ""
+  }
+ ],
+ "directos": [
+  {
+   "t": "2026-12-28T16:30:00.000Z",
+   "end": "2026-12-28T17:30:00.000Z",
+   "title": "Directo semanal: Q&A de iniciación",
+   "url": "https://us06web.zoom.us/j/89773617527?pwd=3AKTJwV4XejSfcZKMGwkmvVLUQrcTg.1&jst=2"
+  },
+  {
+   "t": "2026-12-29T14:20:00.000Z",
+   "end": "2026-12-29T15:20:00.000Z",
+   "title": "Operativa en directo: Sesión de Nueva York",
+   "url": "https://us06web.zoom.us/j/83105693297?pwd=jNaUpQOhw1R2AYL6ZFIpvqklkbzt0t.1&jst=2"
+  },
+  {
+   "t": "2026-12-30T16:30:00.000Z",
+   "end": "2026-12-30T17:30:00.000Z",
+   "title": "Directo técnico",
+   "url": "https://us06web.zoom.us/j/84620157226?pwd=XMqb2HXlNSYycGMiBnPvIygcnFiiep.1&jst=2"
+  },
+  {
+   "t": "2026-12-31T14:20:00.000Z",
+   "end": "2026-12-31T15:20:00.000Z",
+   "title": "Operativa en directo: Sesión de Nueva York",
+   "url": "https://us06web.zoom.us/j/83105693297?pwd=jNaUpQOhw1R2AYL6ZFIpvqklkbzt0t.1&jst=2"
+  },
+  {
+   "t": "2027-01-01T08:30:00.000Z",
+   "end": "2027-01-01T09:30:00.000Z",
+   "title": "Café de los Viernes",
+   "url": "https://discord.com/channels/1306561566958817280/1361569524129730630"
+  },
+  {
+   "t": "2027-01-04T16:30:00.000Z",
+   "end": "2027-01-04T17:30:00.000Z",
+   "title": "Directo semanal: Q&A de iniciación",
+   "url": "https://us06web.zoom.us/j/89773617527?pwd=3AKTJwV4XejSfcZKMGwkmvVLUQrcTg.1&jst=2"
+  },
+  {
+   "t": "2027-01-05T14:20:00.000Z",
+   "end": "2027-01-05T15:20:00.000Z",
+   "title": "Operativa en directo: Sesión de Nueva York",
+   "url": "https://us06web.zoom.us/j/83105693297?pwd=jNaUpQOhw1R2AYL6ZFIpvqklkbzt0t.1&jst=2"
+  },
+  {
+   "t": "2027-01-06T16:30:00.000Z",
+   "end": "2027-01-06T17:30:00.000Z",
+   "title": "Directo de psicotrading",
+   "url": "https://us06web.zoom.us/j/89199380497?pwd=AmFrnWcacsrOMqPaT6szC3DuHzI1UU.1&jst=2"
+  },
+  {
+   "t": "2027-01-07T14:20:00.000Z",
+   "end": "2027-01-07T15:20:00.000Z",
+   "title": "Operativa en directo: Sesión de Nueva York",
+   "url": "https://us06web.zoom.us/j/83105693297?pwd=jNaUpQOhw1R2AYL6ZFIpvqklkbzt0t.1&jst=2"
+  },
+  {
+   "t": "2027-01-08T08:30:00.000Z",
+   "end": "2027-01-08T09:30:00.000Z",
+   "title": "Café de los Viernes",
+   "url": "https://discord.com/channels/1306561566958817280/1361569524129730630"
+  },
+  {
+   "t": "2027-01-11T16:30:00.000Z",
+   "end": "2027-01-11T17:30:00.000Z",
+   "title": "Directo semanal: Q&A de iniciación",
+   "url": "https://us06web.zoom.us/j/89773617527?pwd=3AKTJwV4XejSfcZKMGwkmvVLUQrcTg.1&jst=2"
+  },
+  {
+   "t": "2027-01-12T14:20:00.000Z",
+   "end": "2027-01-12T15:20:00.000Z",
+   "title": "Operativa en directo: Sesión de Nueva York",
+   "url": "https://us06web.zoom.us/j/83105693297?pwd=jNaUpQOhw1R2AYL6ZFIpvqklkbzt0t.1&jst=2"
+  },
+  {
+   "t": "2027-01-13T16:30:00.000Z",
+   "end": "2027-01-13T17:30:00.000Z",
+   "title": "Directo técnico",
+   "url": "https://us06web.zoom.us/j/84620157226?pwd=XMqb2HXlNSYycGMiBnPvIygcnFiiep.1&jst=2"
+  },
+  {
+   "t": "2027-01-14T14:20:00.000Z",
+   "end": "2027-01-14T15:20:00.000Z",
+   "title": "Operativa en directo: Sesión de Nueva York",
+   "url": "https://us06web.zoom.us/j/83105693297?pwd=jNaUpQOhw1R2AYL6ZFIpvqklkbzt0t.1&jst=2"
+  },
+  {
+   "t": "2027-01-15T08:30:00.000Z",
+   "end": "2027-01-15T09:30:00.000Z",
+   "title": "Café de los Viernes",
+   "url": "https://discord.com/channels/1306561566958817280/1361569524129730630"
+  }
+ ]
+}
